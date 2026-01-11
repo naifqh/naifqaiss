@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نايف أبو قيس - رحلة من الألم إلى الإبداع</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --deep-black: #000000;
+            --gold: #ffd700;
+            --light-gold: #fff8dc;
+            --dark-gold: #daa520;
+            --spark: #ffed4e;
+            --glow: rgba(255, 215, 0, 0.3);
+        }
+
+        body {
+            background: var(--deep-black);
+            color: #f5f5f5;
+            font-family: 'Noto Naskh Arabic', serif;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* التأثيرات البصرية */
+        .universe-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.03) 0%, transparent 40%),
+                linear-gradient(45deg, #000 0%, #111 100%);
+            z-index: -2;
+        }
+
+        .floating-particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* العنصر المركزي: الشعلة */
+        .eternal-flame {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .flame-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 400px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(255, 255, 255, 0.8) 0%,
+                rgba(255, 215, 0, 0.4) 30%,
+                transparent 70%
+            );
+            filter: blur(40px);
+            animation: flamePulse 4s infinite alternate;
+        }
+
+        @keyframes flamePulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        /* الصفحة الرئيسية */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hopeful-message {
+            font-family: 'El Messiri', sans-serif;
+            font-size: 4.5rem;
+            color: transparent;
+            background: linear-gradient(45deg, var(--gold), var(--light-gold), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 50px var(--glow);
+            animation: titleGlow 3s infinite alternate;
+            max-width: 900px;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 0 30px var(--glow),
+                             0 0 60px rgba(255, 215, 0, 0.2);
+            }
+            100% {
+                text-shadow: 0 0 50px var(--glow),
+                             0 0 100px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        .message-subtitle {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin-top: 2rem;
+            padding: 0 1rem;
+            font-weight: 300;
+        }
+
+        .scroll-arrow {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* الأقسام */
+        .chapter {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .chapter-content {
+            font-size: 1.5rem;
+            line-height: 2.2;
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .highlight:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* التفاعل: مسار التحول */
+        .transformation-path {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4rem auto;
+            max-width: 800px;
+            position: relative;
+            height: 100px;
+        }
+
+        .path-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--gold), 
+                transparent
+            );
+        }
+
+        .path-step {
+            width: 60px;
+            height: 60px;
+            background: var(--deep-black);
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .path-step.active {
+            background: var(--gold);
+            color: var(--black);
+            transform: scale(1.2);
+            box-shadow: 0 0 30px var(--gold);
+        }
+
+        .step-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: var(--gold);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+            min-width: 200px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .path-step:hover .step-tooltip {
+            opacity: 1;
+        }
+
+        /* التفاعل: اكتشاف الذات */
+        .discovery-mirror {
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.05), 
+                rgba(0, 0, 0, 0.8)
+            );
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 4rem 0;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            text-align: center;
+        }
+
+        .mirror-text {
+            font-size: 2rem;
+            color: var(--light-gold);
+            margin-bottom: 2rem;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .mirror-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mirror-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .mirror-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* تأثيرات الظهور */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* معلومات الاتصال */
+        .contact-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.1), 
+                transparent
+            );
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 4rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                circle,
+                rgba(255, 215, 0, 0.1) 0%,
+                transparent 70%
+            );
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .contact-info {
+            position: relative;
+            z-index: 2;
+        }
+
+        .name {
+            font-family: 'El Messiri', sans-serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .email-link {
+            display: inline-block;
+            font-size: 1.5rem;
+            color: var(--light-gold);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            margin: 2rem 0;
+            transition: all 0.3s;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .email-link:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--gold);
+        }
+
+        .final-message {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 2rem;
+            font-style: italic;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* التحسينات */
+        .spark {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--spark);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        @media (max-width: 768px) {
+            .hopeful-message { font-size: 2.8rem; }
+            .message-subtitle { font-size: 1.4rem; }
+            .chapter-content { font-size: 1.2rem; padding: 2rem; }
+            .name { font-size: 2.2rem; }
+            .email-link { font-size: 1.2rem; padding: 0.8rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية الكونية -->
+    <div class="universe-bg"></div>
+    <div class="floating-particles" id="particles"></div>
+    <div class="eternal-flame">
+        <div class="flame-core"></div>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <section class="hero" id="hero">
+        <div class="hopeful-message fade-in">
+            "الألم مؤقت، ولكن الإبداع أبدي...
+            <br>في قلب كل محنة، تكمن أقوى الفرص"
+        </div>
+        
+        <div class="message-subtitle fade-in">
+            رحلة إنسان وجد في التكنولوجيا ملاذًا، وفي الإبداع شفاءً، 
+            وفي العطاء معنىً للحياة
+        </div>
+
+        <div class="scroll-arrow" onclick="scrollToContent()">
+            ▼
+        </div>
+    </section>
+
+    <!-- الفصل 1: الاكتشاف -->
+    <section class="chapter" id="chapter1">
+        <div class="chapter-content fade-in">
+            <p>
+                كنت أظن أن <span class="highlight">الفقد</span> هو النهاية، 
+                لكنه كان البداية. البداية الحقيقية. 
+                عندما تركتني الحياة وحدي في وقت مبكر، 
+                لم أجد في العالم الخارجي ما يملأ هذا <span class="highlight">الفراغ</span>، 
+                فبحثت عنه في العالم الداخلي.
+            </p>
+            
+            <p>
+                ووجدته... في <span class="highlight">الأرقام</span> المنتظمة، 
+                في <span class="highlight">البيانات</span> التي لا تكذب، 
+                في <span class="highlight">الأكواد</span> التي تخلق من العدم.
+                وجدت نظامًا في الفوضى، ويقينًا في الشك، 
+                وخلقًا في الدمار.
+            </p>
+
+            <!-- مسار التحول -->
+            <div class="transformation-path">
+                <div class="path-line"></div>
+                <div class="path-step active" data-step="1">
+                    💔
+                    <div class="step-tooltip">بداية الرحلة مع الألم</div>
+                </div>
+                <div class="path-step" data-step="2">
+                    🔍
+                    <div class="step-tooltip">البحث عن المعنى</div>
+                </div>
+                <div class="path-step" data-step="3">
+                    💡
+                    <div class="step-tooltip">اكتشاف الشغف</div>
+                </div>
+                <div class="path-step" data-step="4">
+                    🛠️
+                    <div class="step-tooltip">بناء المهارات</div>
+                </div>
+                <div class="path-step" data-step="5">
+                    ✨
+                    <div class="step-tooltip">التحول إلى النور</div>
+                </div>
+            </div>
+
+            <p>
+                <span class="highlight">نظم المعلومات الإدارية</span> لم تكن مجرد تخصص، 
+                كانت <span class="highlight">لغة جديدة</span> لفهم العالم. 
+                لغة حيث كل مشكلة لها حل، وكل سؤال له إجابة، 
+                وكل ألم يمكن تحويله إلى <span class="highlight">إبداع</span>.
+            </p>
+        </div>
+    </section>
+
+    <!-- الفصل 2: التحول -->
+    <section class="chapter" id="chapter2">
+        <div class="chapter-content fade-in">
+            <p>
+                اليوم، أنظر إلى الماضي وأرى <span class="highlight">درسًا</span>، 
+                لا <span class="highlight">جرحًا</span>. 
+                أرى أن كل تجربة صعبة كانت ضرورية لصنع الشخص الذي أصبحت عليه.
+            </p>
+
+            <!-- اكتشاف الذات التفاعلي -->
+            <div class="discovery-mirror fade-in">
+                <div class="mirror-text" id="mirrorText">
+                    من أنا؟ اضغط على الأزرار لاكتشاف الجواب...
+                </div>
+                <div class="mirror-buttons">
+                    <button class="mirror-btn" data-reveal="محلل">🔍 محتوى</button>
+                    <button class="mirror-btn" data-reveal="مبدع">🎨 شكل</button>
+                    <button class="mirror-btn" data-reveal="متحدٍ">💪 جوهر</button>
+                    <button class="mirror-btn" data-reveal="إنسان">❤️ روح</button>
+                </div>
+            </div>
+
+            <p>
+                في <span class="highlight">تحليل البيانات</span>، أجد جمالًا رياضياً. 
+                في <span class="highlight">البرمجة</span>، أجد قوةً خلاقة. 
+                في <span class="highlight">الإبداع</span>، أجد حريةً مطلقة.
+            </p>
+
+            <p style="text-align: center; margin-top: 3rem; font-size: 1.8rem;">
+                "لم أعد أسأل: لماذا حدث هذا؟
+                <br>بل أسأل: ماذا يمكنني أن أصنع مما حدث؟"
+            </p>
+        </div>
+    </section>
+
+    <!-- الفصل 3: العطاء -->
+    <section class="chapter" id="chapter3">
+        <div class="chapter-content fade-in">
+            <p>
+                اكتشفت أن <span class="highlight">أقوى علاج للألم</span> 
+                هو تحويله إلى <span class="highlight">عطاء</span>. 
+                عندما نساعد الآخرين على تجاوز صعوباتهم، 
+                نجد أن صعوباتنا تصغر، وجروحنا تلتئم.
+            </p>
+
+            <div style="text-align: center; margin: 3rem 0;">
+                <button class="mirror-btn" style="font-size: 1.3rem; padding: 1.2rem 2.5rem;"
+                        onclick="createHope()">
+                    🌟 أنشر الأمل
+                </button>
+                <div id="hopeCounter" style="margin-top: 1rem; color: var(--gold); font-size: 1.2rem;">
+                    رسائل الأمل المرسلة: <span id="hopeCount">0</span>
+                </div>
+            </div>
+
+            <p>
+                <span class="highlight">رسالتي</span> بسيطة: 
+                لا يوجد ألم دائم، ولا يوجد فشل نهائي. 
+                فقط هناك <span class="highlight">رحلات</span> نتعلم منها، 
+                و<span class="highlight">دروس</span> ننمو بها، 
+                و<span class="highlight">فرص</span> نصنع منها حياة أفضل.
+            </p>
+
+            <!-- بطاقة الاتصال -->
+            <div class="contact-card fade-in">
+                <div class="contact-info">
+                    <div class="name">نايف أبو قيس</div>
+                    <p style="font-size: 1.3rem; margin-bottom: 2rem; color: rgba(255, 255, 255, 0.8);">
+                        محب للبيانات، عاشق للإبداع، مؤمن بقوة التحول
+                    </p>
+                    
+                    <a href="mailto:xxnnaaiiffxx@gmail.com" class="email-link">
+                        xxnnaaiiffxx@gmail.com
+                    </a>
+                    
+                    <div class="final-message">
+                        "كل رسالة، كل حوار، كل تعاون... 
+                        هو فرصة لصنع شيء جميل معًا"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // إنشاء الجسيمات العائمة
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.width = particle.style.height = `${Math.random() * 6 + 2}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 20}s`;
+            particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+            particle.style.background = `rgba(255, ${200 + Math.random() * 55}, 0, ${0.3 + Math.random() * 0.4})`;
+            particlesContainer.appendChild(particle);
+        }
+
+        // التمرير السلس
+        function scrollToContent() {
+            document.getElementById('chapter1').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // تأثيرات الظهور
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // تأثير الشرارة عند الظهور
+                    if (!entry.target.hasAttribute('data-sparked')) {
+                        createSparks(entry.target);
+                        entry.target.setAttribute('data-sparked', 'true');
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // مسار التحول التفاعلي
+        const pathSteps = document.querySelectorAll('.path-step');
+        pathSteps.forEach(step => {
+            step.addEventListener('click', function() {
+                const stepNum = this.getAttribute('data-step');
+                
+                // إزالة النشاط من جميع الخطوات
+                pathSteps.forEach(s => s.classList.remove('active'));
+                // إضافة النشاط للخطوة المحددة
+                this.classList.add('active');
+                
+                // تغيير محتوى الشعلة المركزية
+                const flame = document.querySelector('.flame-core');
+                const messages = [
+                    "💔 الألم: البداية",
+                    "🔍 البحث: الاكتشاف",
+                    "💡 الشغف: الإلهام",
+                    "🛠️ البناء: التطوير",
+                    "✨ النور: التحول"
+                ];
+                
+                flame.style.background = `radial-gradient(
+                    ellipse at center,
+                    rgba(255, 255, 255, ${0.8 - (stepNum * 0.1)}) 0%,
+                    rgba(255, 215, 0, ${0.4 + (stepNum * 0.1)}) 30%,
+                    transparent 70%
+                )`;
+                
+                // رسالة تفاعلية
+                showMessage(messages[stepNum - 1]);
+            });
+        });
+
+        // اكتشاف الذات
+        const mirrorButtons = document.querySelectorAll('.mirror-btn[data-reveal]');
+        const mirrorText = document.getElementById('mirrorText');
+        const revelations = {
+            'محلل': '🔍 أنا محلل بيانات أرى العالم من خلال الأنماط والأرقام...',
+            'مبدع': '🎨 أنا مبدع أجد الجمال في كل شيء، حتى في أكثر الأكواد تعقيدًا...',
+            'متحدٍ': '💪 أنا متحدٍ، كل عقبة واجهتها جعلتني أقوى وأكثر حكمة...',
+            'إنسان': '❤️ أنا إنسان بسيط، أحاول أن أترك أثرًا جميلًا في هذا العالم...'
+        };
+
+        mirrorButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const key = this.getAttribute('data-reveal');
+                mirrorText.innerHTML = revelations[key];
+                mirrorText.style.animation = 'none';
+                setTimeout(() => {
+                    mirrorText.style.animation = 'titleGlow 1.5s';
+                }, 10);
+                
+                // تأثير بصري
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // نشر الأمل
+        let hopeCount = 0;
+        function createHope() {
+            hopeCount++;
+            document.getElementById('hopeCount').textContent = hopeCount;
+            
+            // إنشاء جسيم أمل
+            const hopeParticle = document.createElement('div');
+            hopeParticle.classList.add('particle');
+            hopeParticle.style.width = hopeParticle.style.height = '8px';
+            hopeParticle.style.left = `${Math.random() * 100}%`;
+            hopeParticle.style.animationDelay = '0s';
+            hopeParticle.style.animationDuration = '5s';
+            hopeParticle.style.background = '#ffed4e';
+            hopeParticle.style.zIndex = '1000';
+            particlesContainer.appendChild(hopeParticle);
+            
+            // رسائل عشوائية
+            const messages = [
+                "🌟 رسالة أمل أرسلت إلى الكون",
+                "✨ نور جديد ينير الطريق",
+                "💫 بصمة خير تركت أثرًا",
+                "🌠 أمل ولد من رحم التجربة"
+            ];
+            
+            showMessage(messages[hopeCount % messages.length]);
+            
+            // إزالة الجسيم بعد الانتهاء
+            setTimeout(() => {
+                hopeParticle.remove();
+            }, 5000);
+        }
+
+        // إنشرات الشرارة
+        function createSparks(element) {
+            const rect = element.getBoundingClientRect();
+            for (let i = 0; i < 10; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('spark');
+                spark.style.left = `${rect.left + Math.random() * rect.width}px`;
+                spark.style.top = `${rect.top + Math.random() * rect.height}px`;
+                
+                document.body.appendChild(spark);
+                
+                // حركة الشرارة
+                spark.animate([
+                    { 
+                        opacity: 1,
+                        transform: 'scale(1) translate(0, 0)' 
+                    },
+                    { 
+                        opacity: 0,
+                        transform: `scale(0) translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)` 
+                    }
+                ], {
+                    duration: 1000 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.2, 0, 0.8, 1)'
+                });
+                
+                // إزالة الشرارة
+                setTimeout(() => spark.remove(), 1500);
+            }
+        }
+
+        // إظهار الرسائل
+        function showMessage(text) {
+            // إزالة الرسالة السابقة إن وجدت
+            const oldMsg = document.getElementById('flashMessage');
+            if (oldMsg) oldMsg.remove();
+            
+            // إنشاء رسالة جديدة
+            const message = document.createElement('div');
+            message.id = 'flashMessage';
+            message.textContent = text;
+            message.style.cssText = `
+                position: fixed;
+                top: 20%;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0, 0, 0, 0.9);
+                color: var(--gold);
+                padding: 1.5rem 3rem;
+                border-radius: 10px;
+                border: 2px solid var(--gold);
+                font-size: 1.2rem;
+                z-index: 10000;
+                text-align: center;
+                animation: messageFade 3s forwards;
+                backdrop-filter: blur(10px);
+            `;
+            
+            document.body.appendChild(message);
+            
+            // إزالة الرسالة بعد 3 ثوان
+            setTimeout(() => {
+                message.style.animation = 'messageFadeOut 0.5s forwards';
+                setTimeout(() => message.remove(), 500);
+            }, 2500);
+        }
+
+        // إضافة أنيميشن للرسائل
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes messageFade {
+                0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+                20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+                80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+                100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            }
+            @keyframes messageFadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // حركة الجسيمات مع الماوس
+        document.addEventListener('mousemove', (e) => {
+            const particles = document.querySelectorAll('.particle');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            particles.forEach((particle, index) => {
+                const speed = (index % 10 + 1) * 0.0001;
+                const x = (mouseX - 0.5) * speed * 5000;
+                const y = (mouseY - 0.5) * speed * 5000;
+                
+                particle.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
